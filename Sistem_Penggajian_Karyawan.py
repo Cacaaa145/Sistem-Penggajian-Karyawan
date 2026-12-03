@@ -1,6 +1,5 @@
 """
 Sistem Penggajian Karyawan (Payroll) Sederhana
-Final Project - Pemrograman Python
 
 Fitur:
 1. Tambah karyawan
@@ -15,21 +14,20 @@ Fitur:
 
 import random
 
-# ====================== DATA ======================
-# Dictionary utama: kunci = ID karyawan, nilai = dictionary data karyawan
+
 karyawan = {}
 
-# Daftar jabatan yang valid (list) beserta tunjangan jabatannya (dictionary)
-DAFTAR_JABATAN = ["staff", "supervisor", "manager"]
-TUNJANGAN_JABATAN = {"staff": 500000, "supervisor": 1000000, "manager": 2000000}
 
-# Konstanta aturan gaji (mudah diubah saat live modification)
-UPAH_LEMBUR_PER_JAM = 25000
+DAFTAR_JABATAN = ["karyawan magang","karyawan tetap", "supervisor", "manager"]
+TUNJANGAN_JABATAN = {"karyawan magang": 500000, "karyawan tetap":1000000,"supervisor": 2000000, "leader": 3000000}
+
+#aturan gaji
+UPAH_LEMBUR_PER_JAM = 30000
 POTONGAN_PER_HARI_ABSEN = 100000
 PERSEN_BPJS = 0.03  # 3% dari gaji pokok
 
 
-# ====================== FUNGSI BANTU ======================
+
 def format_rupiah(angka):
     """Ubah angka menjadi format Rp 1.000.000"""
     return "Rp {:,.0f}".format(angka).replace(",", ".")
@@ -80,7 +78,7 @@ def cari_karyawan(id_karyawan):
     return karyawan.get(id_karyawan)
 
 
-# ====================== LOGIKA GAJI ======================
+#perhitungan gaji
 def hitung_pajak(gaji_bruto):
     """Pajak sederhana bertingkat berdasarkan gaji bruto."""
     if gaji_bruto <= 5000000:
@@ -122,7 +120,7 @@ def hitung_gaji(data):
     }
 
 
-# ====================== FITUR MENU ======================
+#fitur
 def tambah_karyawan():
     print("\n--- Tambah Karyawan ---")
     nama = input("Nama: ").strip().title()
@@ -132,7 +130,7 @@ def tambah_karyawan():
     if cari_id_dari_nama(nama) is not None:
         print("[!] Nama sudah terdaftar.")
         return
-    id_karyawan = buat_id()  # ID otomatis, dipakai sebagai key dictionary
+    id_karyawan = buat_id() 
     jabatan = input_jabatan()
     gaji_pokok = input_angka("Gaji pokok (Rp): ", minimum=1)
 
@@ -294,9 +292,11 @@ def main():
         elif pilihan == "7":
             laporan_penggajian()
         elif pilihan == "0":
-            print("Terima kasih. Program selesai.")
+            print("Terima kasih atas kerja sama nya.")
             break
         else:
             print("[!] Menu tidak valid, coba lagi.")
 
-main()
+
+if __name__ == "__main__":
+    main()
